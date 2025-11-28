@@ -21,6 +21,7 @@ export default class AuthService {
     if (!emailExisting) {
       throw new ConflictRequestError("Email was exist!");
     }
+
     const hashPassword = await this.authUtil.hashPassword(password);
 
     const newUser = new this.userModel({
@@ -58,8 +59,9 @@ export default class AuthService {
       env.REFRESH_TOKEN_SECRET_SIGNATURE,
       env.REFRESH_TOKEN_LIFE
     );
+    
 
-    return { accessToken, refreshToken };
+    return { accessToken, refreshToken, user: pickUser(user) };
   };
 
   refreshAccessToken = async (refreshTokenFromReq) => {

@@ -1,3 +1,4 @@
+
 import mongoose from "mongoose";
 import { v4 } from "uuid";
 const { Schema } = mongoose;
@@ -18,6 +19,7 @@ const fileSchema = new mongoose.Schema(
     },
     status: {
       type: String,
+  
     },
     public_id: {
       type: String,

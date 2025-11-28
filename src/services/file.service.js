@@ -10,7 +10,7 @@ export default class FileService {
     this.fileModel = File;
     this.userModel = User
   }
-  createPost = async (file, userId) => {
+  createPost = async (file, userId,status) => {
     try {
       if (!file) {
         throw new BadRequestError("Thiếu file upload");
@@ -26,7 +26,7 @@ export default class FileService {
         imageUrl: result.secure_url,
         imageName: result.public_id.split("/").pop(),
         public_id: result.public_id,
-        status: "active",
+        status: status,
         userId,
         mimeType: file.mimetype,
         size: file.size,

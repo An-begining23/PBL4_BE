@@ -7,8 +7,8 @@ export default class FileController {
   createPost = async (req, res) => {
     const userId = req.user?.id;
     const file = req.file;
-
-    const newFile = await this.fileService.createPost(file, userId);
+    const status = req.body.status;
+    const newFile = await this.fileService.createPost(file, userId,status);
     return new OK({
       message: "Upload thành công",
       metadata: newFile,
